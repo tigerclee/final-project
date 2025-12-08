@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Rails 8 Template" %></title>
+    <title><%= content_for(:title) || "The Daily Pipette" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,54 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+
+    <!-- The official Pico CSS stylesheet -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.conditional.css">
+
+    <!-- The official Bootstrap utilities stylesheet -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/twbs/bootstrap@main/dist/css/bootstrap-utilities.css">
+
+    <!-- Our modifications to default Pico CSS styles -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firstdraft/pico.firstdraft.css@latest/pico.firstdraft.css">
   </head>
+
+  <body class="pico">
+    <header>
+      <div class="container-two-thirds">
+        <nav>
+          <ul>
+            <li>
+              <a href="/">
+                <strong>Home</strong>
+              </a>
+            </li>
+            <li>
+              <a href="/">
+                <strong>Trending</strong>
+              </a>
+            </li>
+            <li>
+              <a href="/">
+                <strong>Stories</strong>
+              </a>
+            </li>
+            <li>
+              <a href="/">
+                <strong>Forums</strong>
+              </a>
+            </li>
+          </ul>
+            <ul>
+              <li>
+                <a href="/users/sign_up">Sign up</a>
+              </li>
+              <li>
+                <a href="/users/sign_in">Sign in</a>
+              </li>
+            </ul>
+        </nav>
+      </div>
+    </header>
 
   <body>
     <%= yield %>
